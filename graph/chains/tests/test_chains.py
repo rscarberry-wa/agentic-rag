@@ -2,6 +2,7 @@ from graph.chains.answer_grader import answer_grader
 from graph.chains.retrieval_grader import GradeDocuments, retrieval_grader
 from graph.chains.generation import generation_chain
 from graph.chains.hallucination_grader import hallucination_grader
+from graph.chains.router import question_router, RouteQuery
 from ingestion import retriever
 from pprint import pprint
 
@@ -44,3 +45,13 @@ def test_answer_grader_no() -> None:
     question = "what is a mouse?"
     generation = "I love my pet rock. It is cute and cuddly and I never have to feed it."
     assert not answer_grader.invoke({"question": question, "generation": generation}).binary_score
+
+def test_router_to_vectorstore() -> None:
+    question = "what is agent memory?"
+    res: RouteQuery = question_router.invoke({"question" : question})
+    assert res.datasource == "vectorstore"
+
+def test_router_to_web_search() -> None:
+    question = "what is the value of my original pet rock?"
+    res: RouteQuery = question_router.invoke({"question" : question})
+    assert res.datasource == "websearch"
