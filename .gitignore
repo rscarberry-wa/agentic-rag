@@ -1,0 +1,10 @@
+.chroma/
+.venv/
+.idea/
+*.iml
+.pytest_cache/
+__pycache__/
+.env
+*.xml
+*.png
+uv.lock
